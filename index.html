@@ -260,14 +260,14 @@
                 </div>
             </div>
 
-            <!-- FPS Section (Moved from Footer) -->
             <div class="mb-6 flex flex-col items-center border border-fuchsia-100/5 py-2 bg-black/20">
-                <span class="text-fuchsia-500/50 tracking-[0.3em] font-bold text-[9px] uppercase mb-1">Animation Speed</span>
+                <span class="text-fuchsia-500/50 tracking-[0.3em] font-bold text-[9px] uppercase mb-1">Animation
+                    Speed</span>
                 <div class="flex items-center gap-2">
-                     <span class="material-symbols-outlined text-fuchsia-500/30 text-sm">speed</span>
-                     <input type="number" id="fpsInput" value="8" min="1" max="24"
+                    <span class="material-symbols-outlined text-fuchsia-500/30 text-sm">speed</span>
+                    <input type="number" id="fpsInput" value="8" min="1" max="24"
                         class="w-12 text-center bg-transparent border-none p-0 text-xl text-fuchsia-400 focus:ring-0 font-mono font-bold">
-                     <span class="text-fuchsia-900/40 font-bold text-[10px]">FPS</span>
+                    <span class="text-fuchsia-900/40 font-bold text-[10px]">FPS</span>
                 </div>
             </div>
 
@@ -278,8 +278,8 @@
                     COLOR SPECTRUM <span
                         class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_5px_rgba(34,211,238,0.8)]"></span>
                 </h3>
-                <div id="colorWheelContainer" class="flex justify-center p-2 bg-black/10 rounded-full border border-white/5 shadow-inner"></div>
-                <!-- Keep hidden for editor.js compatibility -->
+                <div id="colorWheelContainer"
+                    class="flex justify-center p-2 bg-black/10 rounded-full border border-white/5 shadow-inner"></div>
                 <input type="color" id="colorPicker" value="#007bff" class="hidden">
             </div>
 
@@ -327,7 +327,8 @@
                 <span class="material-symbols-outlined text-xl">skip_previous</span>
             </button>
             <span id="frameIndicator"
-                class="font-mono text-fuchsia-400 text-xs text-center w-24 tracking-widest font-bold">FRAME: 1/1</span>
+                class="font-mono text-fuchsia-400 text-[11px] text-center w-48 whitespace-nowrap tracking-widest font-bold uppercase">FRAME:
+                1/1</span>
             <button id="btnNext"
                 class="text-fuchsia-500/40 hover:text-fuchsia-300 flex flex-col items-center justify-center group z-50 focus:outline-none"
                 title="Próximo">
@@ -373,7 +374,7 @@
         });
 
         // Update editor.js colorPicker when wheel changes
-        colorWheel.on('color:change', function(color) {
+        colorWheel.on('color:change', function (color) {
             cp.value = color.hexString;
             // Manually trigger change for editor.js listeners
             cp.dispatchEvent(new Event('change'));
@@ -384,7 +385,7 @@
             if (colorWheel.color.hexString.toLowerCase() !== cp.value.toLowerCase()) {
                 colorWheel.color.set(cp.value);
             }
-            
+
             if (pcpDisplay.style.backgroundColor !== pcp.value) {
                 pcpDisplay.style.backgroundColor = pcp.value;
             }
